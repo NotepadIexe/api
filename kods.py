@@ -14,3 +14,7 @@ elif answer.status_code == 400:
     print("Kluda pieprasījumā")
 else:
     print("Kluda ir")
+sar = []
+for x in vardnica:
+    sar.append(x)
+print(sar)
