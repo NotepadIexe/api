@@ -17,7 +17,10 @@ if answer1.status_code == 200:
         print("Tukss pieprasījums")
     else:
         vardnica = answer1.json()
-        print(vardnica)
+        print(f"Sunrise: {vardnica['daily']['sunrise']}")
+        print(f"Sunset: {vardnica['daily']['sunset']}")
+        print(f"Weather_code: {vardnica['daily']['weather_code']}")
+        
 
 elif answer.status_code == 400:
     print("Kluda pieprasījumā")
