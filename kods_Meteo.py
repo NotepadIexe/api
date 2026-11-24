@@ -2,14 +2,13 @@ import requests
 
 url = "https://api.open-meteo.com/v1/forecast"
 #1.UZD
-"""lat_rez = 56.505
+lat_rez = 56.505
 lon_rez = 27.334
 
 param = {
     "latitude": lat_rez,
     "longitude": lon_rez,
     "daily": "sunrise,sunset,weather_code",
-    "forecast_days": 1,
 }
 
 answer1 = requests.get(url, params=param)
@@ -18,15 +17,18 @@ if answer1.status_code == 200:
         print("Tukss pieprasījums")
     else:
         vardnica = answer1.json()
-        print(f"Sunrise: {vardnica['daily']['sunrise']}")
-        print(f"Sunset: {vardnica['daily']['sunset']}")
-        print(f"Weather_code: {vardnica['daily']['weather_code']}")
+        T: str = "T"
+        for x in range(len(vardnica['daily']['sunrise'])):
+            print(f"{x+1}.iraksts:)")
+            print(f"Sunrise: {vardnica['daily']['sunrise'][x].split(T)[1]}")
+            print(f"Sunset: {vardnica['daily']['sunset'][x].split(T)[1]}")
+            print(f"Weather_code: {vardnica['daily']['weather_code'][x]}")
         
 
-elif answer.status_code == 400:
+elif answer1.status_code == 400:
     print("Kluda pieprasījumā")
 else:
-    print("Kluda ir")"""
+    print("Kluda ir")
 #2.UZD
 lat = float(input("Ievadi lat: "))
 lon = float(input("Ievadi lon: "))
@@ -35,8 +37,6 @@ param = {
     "latitude": lat,
     "longitude": lon,
     "daily": "temperature_2m_max,wind_speed_10m_max,daylight_duration,sunrise,sunset,daylight_duration",
-    "temperature_unit": "fahrenheit",
-    "wind_speed_unit": "ms",
     "forecast_days": 1,
 }
 answer2 = requests.get(url, params=param)
@@ -60,12 +60,13 @@ if answer2.status_code == 200:
         print(f"Saules rietēšana:      {sunset}")
         print(f"Veja atrums:           {wind_speed}{daily_units['wind_speed_10m_max']}")
 
-elif answer.status_code == 400:
+elif answer2.status_code == 400:
     print("Kluda pieprasījumā")
 else:
     print("Kluda ir")
+
 #3.UZD
-"""time_zones = "Europe/Berlin"
+time_zones = "Europe/Berlin"
 lat_ainaz = 57.8636
 lon_ainaz = 24.3586
 forc_days = 7
@@ -75,7 +76,7 @@ param = {
     "longitude": lon_ainaz,
     "timezone": time_zones,
     "forecast_days": forc_days,
-    "daily": "apparent_temperature_max,apparent_temperature_min,rain_sum,snowfall_sum,temperature_2m_max,",
+    "daily": "apparent_temperature_max,apparent_temperature_min,rain_sum,snowfall_sum,temperature_2m_max",
 }
 
 answer3 = requests.get(url, params=param)
@@ -85,13 +86,11 @@ if answer3.status_code == 200:
     else:
         vardnica = answer3.json()
         sar_mervien = []
-        daily_u = vardnica['daily_units']
-        for x in daily_u:
-            sar_mervien.append([x,daily_u[x]])
+        for x in vardnica['daily_units']:
+            sar_mervien.append([x,vardnica['daily_units'][x]])
         sar_vert = []
-        daily_u = vardnica['daily']
-        for x in daily_u:
-            sar_vert.append([x,daily_u[x]])
+        for x in vardnica['daily']:
+            sar_vert.append([x,vardnica['daily'][x]])
         print(f"Apparent Temperature Max{sar_vert[1][-1]}{sar_mervien[1][-1]}")
         print(f"Apparent Temperature Min{sar_vert[2][-1]}{sar_mervien[2][-1]}")
         print(f"Rain {sar_vert[3][-1]}{sar_mervien[3][-1]}")
@@ -100,4 +99,4 @@ if answer3.status_code == 200:
 elif answer3.status_code == 400:
     print("Kluda pieprasījumā")
 else:
-    print("Kluda ir")"""
+    print("Kluda ir")
