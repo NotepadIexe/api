@@ -27,7 +27,7 @@ elif answer.status_code == 400:
 else:
     print("Kluda ir")"""
 #2.UZD
-"""lat = float(input("Ievadi lat: "))
+lat = float(input("Ievadi lat: "))
 lon = float(input("Ievadi lon: "))
 
 param = {
@@ -50,17 +50,10 @@ if answer2.status_code == 200:
         daily = vardnica["daily"]
         daily_units = vardnica["daily_units"]
 
-        seconds = daily["daylight_duration"][0]
-        hours = int(seconds // 3600)
-        minutes = int((seconds % 3600) // 60)
-
         sunrise = daily["sunrise"][0].split("T")[1]
         sunset = daily["sunset"][0].split("T")[1]
         wind_speed = daily["wind_speed_10m_max"][0]
         indent = "    "
-        print()
-        print(vardnica)
-        print()
         print(f"{indent}Maksimālā temperatūra: {daily['temperature_2m_max'][0]} °F")
         print(f"{indent}Dienasgaismas ilgums:  {hours} h {minutes} min")
         print(f"{indent}Saules lēkts:          {sunrise}")
@@ -70,7 +63,7 @@ if answer2.status_code == 200:
 elif answer.status_code == 400:
     print("Kluda pieprasījumā")
 else:
-    print("Kluda ir")"""
+    print("Kluda ir")
 #3.UZD
 """time_zones = "Europe/Berlin"
 lat_ainaz = 57.8636
