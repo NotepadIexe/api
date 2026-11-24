@@ -9,6 +9,7 @@ param = {
     "latitude": lat_rez,
     "longitude": lon_rez,
     "daily": "sunrise,sunset,weather_code",
+    "forecast_days": 1,
 }
 
 answer1 = requests.get(url, params=param)
@@ -33,10 +34,9 @@ lon = float(input("Ievadi lon: "))
 param = {
     "latitude": lat,
     "longitude": lon,
-    "daily": "temperature_2m_max,wind_speed_10m_max,daylight_duration,sunrise,sunset",
+    "daily": "temperature_2m_max,wind_speed_10m_max,daylight_duration,sunrise,sunset,daylight_duration",
     "temperature_unit": "fahrenheit",
     "wind_speed_unit": "ms",
-    "timezone": "auto",
     "forecast_days": 1,
 }
 answer2 = requests.get(url, params=param)
@@ -53,12 +53,12 @@ if answer2.status_code == 200:
         sunrise = daily["sunrise"][0].split("T")[1]
         sunset = daily["sunset"][0].split("T")[1]
         wind_speed = daily["wind_speed_10m_max"][0]
-        indent = "    "
-        print(f"{indent}Maksimālā temperatūra: {daily['temperature_2m_max'][0]} °F")
-        print(f"{indent}Dienasgaismas ilgums:  {hours} h {minutes} min")
-        print(f"{indent}Saules lēkts:          {sunrise}")
-        print(f"{indent}Saules rietēšana:      {sunset}")
-        print(f"{indent}Veja atrums:           {wind_speed}{daily_units['wind_speed_10m_max']}")
+        daylight = daily["daylight_duration"][-1]//3600
+        print(f"Maksimālā temperatūra: {daily['temperature_2m_max'][0]} °F")
+        print(f"Dienasgaismas ilgums:  {daylight}h")
+        print(f"Saules lēkts:          {sunrise}")
+        print(f"Saules rietēšana:      {sunset}")
+        print(f"Veja atrums:           {wind_speed}{daily_units['wind_speed_10m_max']}")
 
 elif answer.status_code == 400:
     print("Kluda pieprasījumā")
