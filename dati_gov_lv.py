@@ -27,6 +27,5 @@ with open("x.txt", "r", encoding="utf-8") as file:
                 #print(x)    
 #2.Uzd
     for x in sar[1:]:
-        if x[13] != x[-1]:
-            if x[13] == "\"\"Agroresursu un ekonomikas institūts\"\"":
-                print(x[0])
+        if x[13] == "\"\"Agroresursu un ekonomikas institūts\"\"":
+            print(x[0])
