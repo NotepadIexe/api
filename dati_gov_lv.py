@@ -20,4 +20,4 @@ with open("x.txt", "r", encoding="utf-8") as file:
         rindas[i] = rindas[i].split(",")
         if len(rindas[i]) > 1:
             sar.append(rindas[i])
-    print(sar[1])
+    
