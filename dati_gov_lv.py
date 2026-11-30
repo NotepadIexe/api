@@ -20,8 +20,13 @@ with open("x.txt", "r", encoding="utf-8") as file:
         rindas[i] = rindas[i].split(",")
         if len(rindas[i]) > 1 and rindas[i][0] != "SWEDEN)\"" and rindas[i][0] != "SE - 268 81  Svalöv":
             sar.append(rindas[i])
-    a = 1
+#1.UZd
     for x in sar[1:]:
-        if x[2] == "Rozes" and x[8] == "Piešķirts":
-            print(a)
-            a += 1
+            if x[2] == "Rozes" and x[8] == "Piešķirts":
+                pass
+                #print(x)    
+#2.Uzd
+    for x in sar[1:]:
+        if x[13] != x[-1]:
+            if x[13] == "\"\"Agroresursu un ekonomikas institūts\"\"":
+                print(x[0])
