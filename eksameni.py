@@ -24,7 +24,9 @@ sar=[]
     return a,b,c
 
 dati.sort(key=fun1)  
-print(dati[-4:])"""
+print(dati[-4])
+print(dati[-3])
+print(dati[-2])"""
 #6
 """sar1 = []
 for x in dati:
@@ -40,10 +42,9 @@ for x in dati:
         sar2.append([x[1],x[5],x[6],x[-4],x[-2]])
 print(sar2)"""
 #8
-sar3 = []
-print(dati[43])
-for x in dati:
+"""for x in dati:
     z:str = x[3]
     y:str = x[3].capitalize()
     x [3]= x[3].replace(z,y)
-print(dati[43])
+print(dati)"""
+#9
