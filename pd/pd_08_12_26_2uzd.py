@@ -17,7 +17,7 @@ else:
     quit()
 
 #1.5uzd
-sar = dati[4:11] + dati[22:57]
+sar = dati[3:11] + dati[22:57]
 print("1.5 uzdevums:")
 for x in sar:
     print(" | ".join(x))
