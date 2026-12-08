@@ -1,3 +1,2 @@
-#1UZD
-#parametrs name, vertiba janis
-#formats json
+parametrs name, vertiba janis
+formats json
