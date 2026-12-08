@@ -18,11 +18,11 @@ else:
 #1.5uzd
 sar = []
 for x in vardnica:
-    for y in x:
-        if x[y] == "gold":
-            sar.append(x)
-            break
-
+    if x['medal_type'] == 'gold':
+        sar.append(x)
+for x in sar:
+    print(x)
+print()
 print("Sportisti ar zelta medalam!!!!!!!!!!!! Ne alfabetiska secibaa")
 for x in sar:
     print(f"Vards: {x['name']}, valsts: {x['country']}")
