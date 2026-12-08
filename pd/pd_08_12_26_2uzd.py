@@ -13,11 +13,14 @@ elif asnswer.status_code == 400:
     print("Kluda pieprasijuma")
     quit()
 else:
-    print("Kluda ir", asnswer.status_code)
+    print("Kluda ir")
     quit()
 
 #1.5uzd
 sar = dati[4:11] + dati[22:57]
+print("1.5 uzdevums:")
+for x in sar:
+    print(" | ".join(x))
 #1.6uzd  
 def uzd1_6(sar):  
     def fun1(sar):

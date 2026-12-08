@@ -21,10 +21,12 @@ for x in vardnica:
     for y in x:
         if x[y] == "gold":
             sar.append(x)
+            break
 
 print("Sportisti ar zelta medalam!!!!!!!!!!!! Ne alfabetiska secibaa")
 for x in sar:
     print(f"Vards: {x['name']}, valsts: {x['country']}")
+print() #So printu vajag lai izvade butu smuka
 #1.6uzd
 def fun1(sar):
     return sar['name']
